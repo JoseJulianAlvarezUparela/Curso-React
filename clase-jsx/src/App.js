@@ -1,25 +1,31 @@
 import './App.css';
+import { useRef } from "react";
+import video from './assets/video.mp4';
 
 function App() {
 
-  const elemento = <h1>Hola Mundo</h1>;
-  const miSuma = suma(7, 5);
+  const videoRef = useRef(null);
+
+  const videoPlay = () => {
+    videoRef.current.play();
+  };
+
+  const videoPause = () => {
+    videoRef.current.pause();
+  };
 
   return (
-    <div >
-      <div className='center'>
-        {elemento}
-      </div>
+    <div>
+      <video ref={videoRef} width="600">
+        <source src={video} type="video/mp4" />
+      </video>
 
-      <div className='center'>
-        {miSuma}
+      <div>
+        <button onClick={videoPlay}>Play</button>
+        <button onClick={videoPause}>Pausa</button>
       </div>
     </div>
   );
-}
-
-function suma(a, b) {
-  return a + b;
 }
 
 export default App;
